@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Binham Group — SharePoint DMS | Damco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#E32200;--burg:#94122C;--orange:#CA3F16;--yellow:#FF9408;
+  --black:#100D08;--cream:#FBEEDB;--white:#FFFFFF;--gray:#6B6B6B;
+  --glt:#F2F2F0;--sp:#038387;--grn:#16A34A;--warn:#D97706;
+  --fh:'Plus Jakarta Sans','Segoe UI',sans-serif;
+  --fb:'Inter','Segoe UI',sans-serif;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0a;font-family:var(--fb)}
+.deck{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transform-origin:center center;width:1280px;height:720px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;transform:translateX(30px);overflow:hidden}
+.slide.active{opacity:1;pointer-events:all;transform:translateX(0);z-index:2}
+.slide.exit{opacity:0;transform:translateX(-30px);z-index:1}
+
+/* chrome */
+.bar{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red) 0%,var(--burg) 100%);z-index:10}
+.brand{position:absolute;top:18px;right:44px;font-family:var(--fh);font-size:15px;font-weight:800;letter-spacing:1.5px;z-index:10}
+.brand.dk{color:rgba(255,255,255,.8)}.brand.lt{color:var(--red)}
+.sn{position:absolute;bottom:14px;right:44px;font-family:var(--fh);font-size:9px;font-weight:700;letter-spacing:2px;z-index:10}
+.sn.dk{color:rgba(255,255,255,.2)}.sn.lt{color:rgba(0,0,0,.15)}
+
+/* slide header */
+.shd{padding:28px 64px 0}
+.slbl{font-family:var(--fh);font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.slbl.w{color:rgba(255,255,255,.4)}
+.stitle{font-family:var(--fh);font-size:28px;font-weight:800;color:var(--black);line-height:1.1}
+.stitle span{color:var(--red)}
+.stitle.w{color:#fff}
+.ssub{font-family:var(--fb);font-size:12px;color:var(--gray);margin-top:4px;line-height:1.5}
+
+/* content area */
+.sc{padding:0 64px;margin-top:18px}
+
+/* cards */
+.card{background:var(--glt);border-radius:12px;padding:18px 16px;border:1px solid rgba(0,0,0,.05)}
+.card-w{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 16px}
+.card-cream{background:var(--cream);border:1px solid rgba(202,63,22,.15);border-radius:12px;padding:18px 16px}
+.card-red{border-left:3px solid var(--red)}
+
+/* icon box */
+.ib{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex-shrink:0}
+.ib-r{background:var(--red)}.ib-b{background:var(--burg)}.ib-o{background:var(--orange)}
+.ib-sp{background:var(--sp)}.ib-g{background:var(--grn)}.ib-bk{background:var(--black)}
+.ib-y{background:var(--yellow)}
+
+/* badge */
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff}
+.bg-r{background:var(--red)}.bg-b{background:var(--burg)}.bg-sp{background:var(--sp)}
+.bg-g{background:var(--grn)}.bg-gr{background:#6B7280}.bg-o{background:var(--orange)}
+
+/* discovery box */
+.dq{background:var(--cream);border-left:3px solid var(--yellow);border-radius:0 8px 8px 0;padding:9px 14px}
+.dq-lbl{font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:3px}
+.dq p{font-family:var(--fb);font-size:11px;color:var(--black);font-style:italic;line-height:1.5}
+.dq-crit{background:#FFF1F1;border-left:3px solid var(--red)}
+.dq-crit .dq-lbl{color:var(--red)}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:11px;font-family:var(--fb)}
+th{padding:7px 10px;text-align:left;font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+td{padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.06);line-height:1.4;vertical-align:middle}
+tr:nth-child(even) td{background:rgba(251,238,219,.35)}
+.th-r{background:var(--red);color:#fff}.th-b{background:var(--burg);color:#fff}
+.th-sp{background:var(--sp);color:#fff}.th-g{background:#374151;color:#fff}
+.th-lt{background:var(--glt);color:var(--black)}
+.ck{color:var(--grn);font-size:14px;font-weight:700}
+.cx{color:var(--red);font-size:13px;font-weight:700}
+.tg-ootb{background:#DCFCE7;color:#15803D;padding:2px 7px;border-radius:4px;font-size:8px;font-weight:700;white-space:nowrap}
+.tg-cfg{background:#FEF9C3;color:#92400E;padding:2px 7px;border-radius:4px;font-size:8px;font-weight:700;white-space:nowrap}
+.tg-prem{background:#EDE9FE;color:#6D28D9;padding:2px 7px;border-radius:4px;font-size:8px;font-weight:700;white-space:nowrap}
+.tg-cust{background:#FEE2E2;color:#B91C1C;padding:2px 7px;border-radius:4px;font-size:8px;font-weight:700;white-space:nowrap}
+.tg-no{background:#F3F4F6;color:#9CA3AF;padding:2px 7px;border-radius:4px;font-size:8px;font-weight:700;white-space:nowrap}
+
+/* flow chart */
+.flow-track{display:flex;align-items:flex-start;gap:0;width:100%}
+.flow-step{display:flex;flex-direction:column;align-items:center;flex:1;text-align:center;padding:0 4px}
+.flow-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 8px;border:2px solid rgba(0,0,0,.06)}
+.flow-label{font-family:var(--fh);font-size:10.5px;font-weight:700;color:var(--black);margin-bottom:3px;line-height:1.2}
+.flow-desc{font-family:var(--fb);font-size:9.5px;color:var(--gray);line-height:1.35}
+.flow-arr{display:flex;align-items:center;padding-top:18px;flex-shrink:0;color:var(--red);font-size:18px;font-weight:700;width:28px;justify-content:center}
+
+/* pain grid */
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pain-card{background:#FFF5F4;border:1px solid rgba(227,34,0,.12);border-left:3px solid var(--red);border-radius:10px;padding:11px 13px;display:flex;gap:10px;align-items:flex-start}
+.pain-dot{width:30px;height:30px;border-radius:8px;background:rgba(227,34,0,.1);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.pain-title{font-family:var(--fh);font-size:11px;font-weight:700;color:var(--black);margin-bottom:2px}
+.pain-desc{font-family:var(--fb);font-size:9.5px;color:var(--gray);line-height:1.4}
+
+/* architecture layers */
+.arch-wrap{display:flex;flex-direction:column;gap:6px}
+.arch-row{display:flex;align-items:stretch;gap:10px}
+.arch-tag-wrap{width:108px;display:flex;align-items:center;justify-content:flex-end;flex-shrink:0}
+.arch-tag{font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-align:right;line-height:1.3}
+.arch-band{flex:1;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;flex-wrap:wrap}
+.arch-chip{font-family:var(--fh);font-size:9.5px;font-weight:600;padding:4px 10px;border-radius:5px;color:#fff;white-space:nowrap}
+.arch-conn{height:8px;margin-left:118px;display:flex;align-items:center}
+.arch-conn-line{flex:1;height:1px;background:rgba(0,0,0,.1);position:relative}
+.arch-conn-line::after{content:'';position:absolute;right:-4px;top:-3px;border-left:4px solid rgba(0,0,0,.2);border-top:3px solid transparent;border-bottom:3px solid transparent}
+
+/* before/after */
+.ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;height:100%}
+.ba-col{padding:20px 28px}
+.ba-col-b{background:#FFF5F4;border-right:2px solid #E5E7EB}
+.ba-col-a{background:#F0FDF4}
+.ba-hd{font-family:var(--fh);font-size:13px;font-weight:800;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid}
+.ba-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px}
+.ba-icon{font-size:13px;margin-top:1px;flex-shrink:0}
+.ba-text{font-family:var(--fb);font-size:11.5px;line-height:1.4;color:var(--black)}
+
+/* req items */
+.req-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px}
+.req-ck{width:18px;height:18px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+.req-ck-g{background:#DCFCE7;color:var(--grn)}
+.req-ck-q{background:rgba(255,148,8,.15);color:var(--orange)}
+.req-text{font-family:var(--fb);font-size:11px;color:var(--black);line-height:1.45}
+.req-sub{font-family:var(--fb);font-size:9.5px;color:var(--gray);line-height:1.3;margin-top:1px}
+
+/* phase blocks */
+.ph-hd{padding:8px 14px;border-radius:8px 8px 0 0;font-family:var(--fh);font-size:10px;font-weight:700;color:#fff;letter-spacing:.5px}
+.ph-body{border-radius:0 0 8px 8px;padding:10px 14px;border:1px solid rgba(0,0,0,.07);border-top:none}
+
+/* steps */
+.step-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px}
+.snum{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px}
+
+/* nav */
+#nav{position:fixed;bottom:12px;right:12px;display:flex;align-items:center;gap:5px;z-index:100}
+.nbtn{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);color:#fff;width:24px;height:24px;border-radius:6px;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;transition:all .2s;backdrop-filter:blur(6px);line-height:1}
+.nbtn:hover{background:rgba(0,0,0,.6)}
+
+/* ===== ENTRY PAGE ===== */
+#entry-overlay{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#0d0505 0%,#1a0808 50%,#0d0505 100%);display:flex;align-items:center;justify-content:center}
+.ep-card{background:#fff;border-radius:20px;padding:48px 52px;width:420px;max-width:90vw;text-align:center;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+.ep-logo{font-family:var(--fh);font-size:12px;font-weight:800;letter-spacing:2.5px;color:var(--red);margin-bottom:18px}
+.ep-badge{display:inline-block;background:var(--cream);border:1px solid rgba(202,63,22,.25);border-radius:20px;padding:3px 12px;font-family:var(--fh);font-size:8.5px;font-weight:700;letter-spacing:2px;color:var(--orange);margin-bottom:20px}
+.ep-title{font-family:var(--fh);font-size:25px;font-weight:800;color:var(--black);line-height:1.15;margin-bottom:5px}
+.ep-title span{color:var(--red)}
+.ep-sub{font-family:var(--fb);font-size:11px;color:var(--gray);margin-bottom:26px}
+.ep-input{display:block;width:100%;border:1.5px solid #E5E7EB;border-radius:10px;padding:12px 16px;font-family:var(--fb);font-size:13px;color:var(--black);outline:none;transition:border .2s;margin-bottom:10px;box-sizing:border-box}
+.ep-input:focus{border-color:var(--red)}
+.ep-error{font-family:var(--fb);font-size:11px;color:#DC2626;min-height:16px;margin-bottom:8px;text-align:left}
+.ep-btn{width:100%;background:var(--red);color:#fff;border:none;border-radius:10px;padding:13px;font-family:var(--fh);font-size:13px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:background .2s,transform .1s}
+.ep-btn:hover{background:var(--burg)}
+.ep-btn:active{transform:scale(.98)}
+.ep-foot{font-family:var(--fb);font-size:9px;color:#9CA3AF;margin-top:20px;line-height:1.5}
+
+/* ===== PORTRAIT ROTATE ===== */
+#rotate-overlay{position:fixed;inset:0;z-index:10000;background:#0a0a0a;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.ro-icon{width:72px;height:72px;animation:rotate-phone 2.2s ease-in-out infinite}
+@keyframes rotate-phone{0%,25%{transform:rotate(0deg)}65%,100%{transform:rotate(90deg)}}
+.ro-text{font-family:var(--fh);font-size:17px;font-weight:700;color:#fff;text-align:center}
+.ro-sub{font-family:var(--fb);font-size:12px;color:rgba(255,255,255,.4);text-align:center}
+
+/* ===== MOBILE SCALE FIX ===== */
+@media (max-width:1024px){
+  html,body{overflow:hidden}
+  #nav{bottom:10px}
+  .nbtn{width:46px;height:46px;font-size:20px}
+}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wlqph8txq1");
+</script>
+</head>
+<body>
+<!-- ===== ENTRY PAGE ===== -->
+<div id="entry-overlay">
+  <div class="ep-card">
+    <div class="ep-logo">DAMCO</div>
+    <div class="ep-badge">CONFIDENTIAL</div>
+    <div class="ep-title">Binham Group<br><span>DMS Discovery</span></div>
+    <div class="ep-sub">Prepared exclusively for Binham Group &middot; May 2026</div>
+    <input id="ep-name" class="ep-input" type="text" placeholder="Your name" autocomplete="given-name">
+    <input id="ep-pass" class="ep-input" type="password" placeholder="Access password" autocomplete="off">
+    <div id="ep-error" class="ep-error"></div>
+    <button class="ep-btn" onclick="tryEntry()">View Presentation &rarr;</button>
+    <div class="ep-foot">This presentation is confidential and intended solely for Binham Group.<br>Unauthorised sharing or distribution is prohibited.</div>
+  </div>
+</div>
+
+<!-- ===== PORTRAIT ROTATE ===== -->
+<div id="rotate-overlay">
+  <svg class="ro-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="2" width="14" height="20" rx="2"/>
+    <circle cx="12" cy="17" r="1" fill="rgba(255,255,255,.75)" stroke="none"/>
+  </svg>
+  <div class="ro-text">Please rotate your device</div>
+  <div class="ro-sub">This presentation is designed for landscape view</div>
+</div>
+
+<div id="deck" class="deck">
+
+<!-- ═══ S1 TITLE ═══ -->
+<section class="slide active" id="s1" style="background:var(--black)">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 80% 50%,rgba(148,18,44,.25) 0%,transparent 70%)"></div>
+  <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(255,255,255,.025) 59px,rgba(255,255,255,.025) 60px),repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(255,255,255,.025) 79px,rgba(255,255,255,.025) 80px)"></div>
+  <div class="bar"></div>
+  <div class="brand dk">DAMCO</div>
+  <div style="position:absolute;top:0;left:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--red),var(--burg))"></div>
+  <div style="position:absolute;top:50%;left:80px;transform:translateY(-50%)">
+    <div style="font-family:var(--fh);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px">DOCUMENT MANAGEMENT SOLUTION</div>
+    <div style="font-family:var(--fh);font-size:52px;font-weight:800;color:#fff;line-height:1.05;margin-bottom:14px">Your Documents.<br><span style="color:var(--red)">Intelligently</span> Managed.</div>
+    <div style="font-family:var(--fb);font-size:15px;color:rgba(255,255,255,.5);margin-bottom:40px;line-height:1.6">A SharePoint DMS Proposal for Binham Group<br>Built on Microsoft 365 — configured for your workflows.</div>
+    <div style="display:flex;align-items:center;gap:24px">
+      <div style="border-left:2px solid var(--red);padding-left:16px">
+        <div style="font-family:var(--fh);font-size:13px;font-weight:700;color:#fff">Vishav Bhatia</div>
+        <div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.4);margin-top:2px">Sr. Business Manager, GCC — Damco</div>
+      </div>
+      <div style="border-left:1px solid rgba(255,255,255,.1);padding-left:24px">
+        <div style="font-family:var(--fh);font-size:11px;color:rgba(255,255,255,.35);letter-spacing:1px">CONFIDENTIAL &nbsp;|&nbsp; APRIL 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="sn dk">01 / 16</div>
+</section>
+
+<!-- ═══ S2 WHERE BINHAM IS TODAY ═══ -->
+<section class="slide" id="s2" style="background:#fff">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">CURRENT STATE</div>
+    <div class="stitle">Where <span>Binham</span> Is Today</div>
+    <div class="ssub">How documents travel through your organisation right now — and where the system breaks down.</div>
+  </div>
+  <!-- Flow chart -->
+  <div style="padding:16px 56px 0">
+    <div class="flow-track">
+      <div class="flow-step">
+        <div class="flow-icon" style="background:#EFF6FF;border-color:#BFDBFE">📧</div>
+        <div class="flow-label">Document Arrives</div>
+        <div class="flow-desc">Email / paper / physical scan</div>
+      </div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:#F5F3FF;border-color:#DDD6FE">💾</div>
+        <div class="flow-label">Saved Manually</div>
+        <div class="flow-desc">Employee copies to network folder</div>
+      </div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:#FFF7ED;border-color:#FED7AA">⬆️</div>
+        <div class="flow-label">Uploaded to Doccept</div>
+        <div class="flow-desc">Manual login and upload every time</div>
+      </div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:#F0FFF4;border-color:#BBF7D0">🏷️</div>
+        <div class="flow-label">Tags Added Manually</div>
+        <div class="flow-desc">If remembered at all</div>
+      </div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:#FFF1F2;border-color:#FECDD3">🔍</div>
+        <div class="flow-label">Keyword Search Fails</div>
+        <div class="flow-desc">Content inside docs stays invisible</div>
+      </div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:#FFF5F4;border-color:#FCA5A5">✉️</div>
+        <div class="flow-label">Approved via Email</div>
+        <div class="flow-desc">No audit trail. No tracking.</div>
+      </div>
+    </div>
+  </div>
+  <!-- Doccept pain -->
+  <div style="padding:10px 64px 0">
+    <div style="font-family:var(--fh);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:8px">DOCCEPT REALITY</div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-dot">🚫</div>
+        <div><div class="pain-title">No AI. No OCR on PDFs.</div><div class="pain-desc">Scanned contracts and invoices are invisible to search. Content locked inside every image file.</div></div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-dot">📵</div>
+        <div><div class="pain-title">No Mobile App</div><div class="pain-desc">Access is browser-only. No native app, no offline mode, no field capture from site visits.</div></div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-dot">🌐</div>
+        <div><div class="pain-title">No Arabic Interface</div><div class="pain-desc">English-only UI in a UAE business environment. No RTL layout. No Arabic metadata.</div></div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-dot">🖥️</div>
+        <div><div class="pain-title">On-Premise Only</div><div class="pain-desc">No cloud-native architecture. No SLA guarantee. No geo-redundancy or auto-scaling.</div></div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-dot">🔌</div>
+        <div><div class="pain-title">No Microsoft 365 Integration</div><div class="pain-desc">Completely disconnected from Outlook, Teams, and SharePoint — zero native connectors.</div></div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-dot">⏸️</div>
+        <div><div class="pain-title">Stagnant Product</div><div class="pain-desc">No AI features planned. No public roadmap. Feature list unchanged for several years.</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:10px 64px 0">
+    <div class="dq"><div class="dq-lbl">Discovery Question</div><p>Between manual upload and keyword search failing — which creates more daily frustration for your team right now? And how much time would you estimate is lost per day?</p></div>
+  </div>
+  <div class="sn lt">02 / 16</div>
+</section>
+
+<!-- ═══ S3 WHAT YOU'VE TOLD US ═══ -->
+<section class="slide" id="s3" style="background:#fff">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">REQUIREMENTS REVIEW</div>
+    <div class="stitle">What You've <span>Told Us</span></div>
+    <div class="ssub">We have captured nine requirements from our conversations. Let's confirm this is the complete picture before we move forward.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:16px 64px 0">
+    <div style="background:var(--glt);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px">
+      <div style="width:26px;height:26px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--grn);flex-shrink:0;margin-top:1px">✓</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">AI-powered content search</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Search must find content inside documents, not just filenames or tags.</div></div>
+    </div>
+    <div style="background:var(--glt);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px">
+      <div style="width:26px;height:26px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--grn);flex-shrink:0;margin-top:1px">✓</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">OCR for scanned PDFs and images</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Scanned contracts and JPG invoices must be made searchable by OCR.</div></div>
+    </div>
+    <div style="background:var(--glt);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px">
+      <div style="width:26px;height:26px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--grn);flex-shrink:0;margin-top:1px">✓</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Auto metadata extraction</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">AI reads vendor, date, amount, and reference fields from documents automatically.</div></div>
+    </div>
+    <div style="background:var(--glt);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px">
+      <div style="width:26px;height:26px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--grn);flex-shrink:0;margin-top:1px">✓</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Automated ingestion — folder, email, scanner</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Documents captured from every source without any manual upload step.</div></div>
+    </div>
+    <div style="background:var(--glt);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px">
+      <div style="width:26px;height:26px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--grn);flex-shrink:0;margin-top:1px">✓</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Approval workflows with configurable routing</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Documents routed to the right approver based on type, value, or category.</div></div>
+    </div>
+    <div style="background:var(--glt);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px">
+      <div style="width:26px;height:26px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--grn);flex-shrink:0;margin-top:1px">✓</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">ERP integration with EPMS via API</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Documents linked to property, tenant, and lease records in EPMS.</div></div>
+    </div>
+    <div style="background:var(--glt);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px">
+      <div style="width:26px;height:26px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--grn);flex-shrink:0;margin-top:1px">✓</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Auto-classification by document type</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">HR, Finance, Legal, Property documents classified automatically on ingestion.</div></div>
+    </div>
+    <div style="background:var(--glt);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px">
+      <div style="width:26px;height:26px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--grn);flex-shrink:0;margin-top:1px">✓</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Retention policies and lifecycle management</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Documents retained, archived, or deleted automatically based on defined rules.</div></div>
+    </div>
+    <div style="background:var(--glt);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px">
+      <div style="width:26px;height:26px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--grn);flex-shrink:0;margin-top:1px">✓</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Role-based access control — cloud deployment</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Permissions by role and department. Cloud-hosted with enterprise SLA.</div></div>
+    </div>
+  </div>
+  <div style="padding:10px 64px 0">
+    <div class="dq"><div class="dq-lbl">Before We Move On</div><p>Is there anything in your current process or any requirement from your management that we have not captured here?</p></div>
+  </div>
+  <div class="sn lt">03 / 16</div>
+</section>
+
+<!-- ═══ S4 WHAT WE'VE ALSO CONSIDERED ═══ -->
+<section class="slide" id="s4" style="background:var(--glt)">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">ADDITIONAL CONSIDERATIONS</div>
+    <div class="stitle">What We've <span>Also Built In</span> — Beyond What You Asked For</div>
+    <div class="ssub">Based on real estate DMS implementations across the UAE — capabilities your team may not have thought to ask about, all available natively in SharePoint.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 64px 0">
+    <div style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid var(--yellow)">
+      <div style="width:26px;height:26px;border-radius:7px;background:rgba(255,148,8,.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--orange);flex-shrink:0;margin-top:1px">?</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Lease expiry alerts — 90 / 60 / 30 days before</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">RERA (Law 26/2007) requires 90-day notice for renewal or non-renewal. Missing this window creates direct legal liability.</div></div>
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid var(--yellow)">
+      <div style="width:26px;height:26px;border-radius:7px;background:rgba(255,148,8,.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--orange);flex-shrink:0;margin-top:1px">?</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Contract lifecycle status per property</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Active / under renewal / expired — portfolio status visible without opening each file individually.</div></div>
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid var(--yellow)">
+      <div style="width:26px;height:26px;border-radius:7px;background:rgba(255,148,8,.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--orange);flex-shrink:0;margin-top:1px">?</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Document request workflow to tenants and vendors</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Send a structured upload request; track receipt without email follow-up chains. No more chasing for trade licenses or Emirates IDs.</div></div>
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid var(--yellow)">
+      <div style="width:26px;height:26px;border-radius:7px;background:rgba(255,148,8,.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--orange);flex-shrink:0;margin-top:1px">?</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Ejari and DLD compliance package per tenancy</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Structured document checklist per tenancy — Ejari certificate, contract, title deed, RERA forms — making regulatory audit instant.</div></div>
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid var(--yellow)">
+      <div style="width:26px;height:26px;border-radius:7px;background:rgba(255,148,8,.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--orange);flex-shrink:0;margin-top:1px">?</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Mobile capture from site visits</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Property managers photograph handover certificates, inspection reports, and signed receipts on site — filed instantly via the SharePoint mobile app.</div></div>
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid var(--yellow)">
+      <div style="width:26px;height:26px;border-radius:7px;background:rgba(255,148,8,.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--orange);flex-shrink:0;margin-top:1px">?</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Portfolio dashboard — approvals and renewals by property</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Management view built in Power BI: overdue renewals, pending approvals, and missing documents per property in one screen.</div></div>
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid var(--yellow)">
+      <div style="width:26px;height:26px;border-radius:7px;background:rgba(255,148,8,.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--orange);flex-shrink:0;margin-top:1px">?</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Controlled external sharing with link expiry</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Share floor plans, NOCs, or valuation reports with banks and law firms via a secure, time-limited link — no email attachments of sensitive documents.</div></div>
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid var(--yellow)">
+      <div style="width:26px;height:26px;border-radius:7px;background:rgba(255,148,8,.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--orange);flex-shrink:0;margin-top:1px">?</div>
+      <div><div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px">Native digital signature — DocuSign / Adobe Sign</div><div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">eSignature built into SharePoint Premium. Contracts signed digitally without leaving the system — audit trail maintained within Microsoft 365.</div></div>
+    </div>
+  </div>
+  <div style="padding:10px 64px 0">
+    <div class="dq"><div class="dq-lbl">Discussion</div><p>Which of these additional capabilities would be most relevant for your team's day-to-day? Are any of these already a pain point your management has raised?</p></div>
+  </div>
+  <div class="sn lt">04 / 16</div>
+</section>
+
+<!-- ═══ S4 FEATURE COVERAGE TABLE ═══ -->
+<section class="slide" id="s4" style="background:var(--glt)">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">PLATFORM ASSESSMENT</div>
+    <div class="stitle">Every Requirement — <span>Available in SharePoint</span></div>
+    <div class="ssub">Out-of-the-box, configurable, or with SharePoint Premium. Doccept covers none of the AI and integration requirements.</div>
+  </div>
+  <div style="padding:10px 64px 0;overflow:hidden">
+    <table>
+      <thead>
+        <tr>
+          <th class="th-g" style="width:30%">Requirement</th>
+          <th class="th-r" style="width:14%;text-align:center">SharePoint</th>
+          <th class="th-r" style="width:18%">How Delivered</th>
+          <th class="th-b" style="width:22%">Licensing Tier</th>
+          <th class="th-g" style="width:16%;text-align:center">Doccept</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>AI-powered content search</td><td style="text-align:center"><span class="ck">✓</span></td><td>SharePoint Search — full-text index</td><td><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span style="color:var(--gray);font-size:10px">Keyword only</span></td></tr>
+        <tr><td>OCR for scanned PDFs and images</td><td style="text-align:center"><span class="ck">✓</span></td><td>SharePoint Premium Document Processing</td><td><span class="tg-prem">PREMIUM</span></td><td style="text-align:center"><span style="color:var(--warn);font-size:10px">Images only</span></td></tr>
+        <tr><td>Auto metadata extraction (AI)</td><td style="text-align:center"><span class="ck">✓</span></td><td>AI Document Processing models</td><td><span class="tg-prem">PREMIUM</span></td><td style="text-align:center"><span class="cx">✗</span></td></tr>
+        <tr><td>Auto ingestion — folder, email, scanner</td><td style="text-align:center"><span class="ck">✓</span></td><td>Power Automate flows + hot folders</td><td><span class="tg-cfg">CONFIGURE</span></td><td style="text-align:center"><span style="color:var(--warn);font-size:10px">Partial</span></td></tr>
+        <tr><td>Multi-stage approval workflows</td><td style="text-align:center"><span class="ck">✓</span></td><td>Power Automate + Teams adaptive cards</td><td><span class="tg-cfg">CONFIGURE</span></td><td style="text-align:center"><span style="color:var(--warn);font-size:10px">Basic only</span></td></tr>
+        <tr><td>ERP integration with EPMS</td><td style="text-align:center"><span class="ck">✓</span></td><td>Power Automate + Microsoft Graph API</td><td><span class="tg-cust">CUSTOM DEV</span></td><td style="text-align:center"><span style="color:var(--gray);font-size:10px">Unconfirmed</span></td></tr>
+        <tr><td>Auto-classification by document type</td><td style="text-align:center"><span class="ck">✓</span></td><td>SharePoint Premium AI classification</td><td><span class="tg-prem">PREMIUM</span></td><td style="text-align:center"><span class="cx">✗</span></td></tr>
+        <tr><td>Retention and lifecycle management</td><td style="text-align:center"><span class="ck">✓</span></td><td>Microsoft Purview — event-based retention</td><td><span class="tg-cfg">M365 E3</span></td><td style="text-align:center"><span style="color:var(--warn);font-size:10px">Alerts only</span></td></tr>
+        <tr><td>Role-based access control</td><td style="text-align:center"><span class="ck">✓</span></td><td>Azure AD groups + SharePoint permissions</td><td><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span style="color:var(--warn);font-size:10px">Basic</span></td></tr>
+        <tr><td>Mobile app — iOS and Android</td><td style="text-align:center"><span class="ck">✓</span></td><td>SharePoint Mobile app — field capture</td><td><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="cx">✗</span></td></tr>
+        <tr><td>Outlook and Teams integration</td><td style="text-align:center"><span class="ck">✓</span></td><td>Native M365 integration — drag to file</td><td><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="cx">✗</span></td></tr>
+        <tr><td>Arabic / RTL support</td><td style="text-align:center"><span class="ck">✓</span></td><td>SharePoint UI language pack</td><td><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="cx">✗</span></td></tr>
+        <tr><td>Digital signature (eSignature)</td><td style="text-align:center"><span class="ck">✓</span></td><td>SharePoint Premium — Adobe Sign / DocuSign</td><td><span class="tg-prem">PREMIUM</span></td><td style="text-align:center"><span style="color:var(--warn);font-size:10px">Non-configurable</span></td></tr>
+        <tr><td>Cloud-native with enterprise SLA</td><td style="text-align:center"><span class="ck">✓</span></td><td>Microsoft 365 — 99.9% SLA, UAE data region</td><td><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="cx">✗</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sn lt">05 / 16</div>
+</section>
+
+<!-- ═══ S5 SOLUTION ARCHITECTURE ═══ -->
+<section class="slide" id="s5" style="background:#fff">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">SOLUTION DESIGN</div>
+    <div class="stitle">Future-Ready DMS for Binham — <span>Built on Microsoft SharePoint</span></div>
+    <div class="ssub">A fully integrated Microsoft 365 architecture — every layer is a named Microsoft product or service.</div>
+  </div>
+  <div style="padding:14px 64px 0">
+    <div class="arch-wrap">
+      <div class="arch-row">
+        <div class="arch-tag-wrap"><div class="arch-tag" style="color:var(--sp)">USER<br>ACCESS</div></div>
+        <div class="arch-band" style="background:rgba(3,131,135,.08);border:1.5px solid rgba(3,131,135,.3)">
+          <span class="arch-chip" style="background:var(--sp)">Microsoft Teams</span>
+          <span class="arch-chip" style="background:var(--sp)">Outlook</span>
+          <span class="arch-chip" style="background:var(--sp)">SharePoint Web</span>
+          <span class="arch-chip" style="background:var(--sp)">SharePoint Mobile App</span>
+          <span class="arch-chip" style="background:rgba(3,131,135,.6)">Power Apps (Forms)</span>
+        </div>
+      </div>
+      <div class="arch-conn"><div class="arch-conn-line"></div></div>
+      <div class="arch-row">
+        <div class="arch-tag-wrap"><div class="arch-tag" style="color:var(--orange)">INGESTION<br>LAYER</div></div>
+        <div class="arch-band" style="background:rgba(202,63,22,.06);border:1.5px solid rgba(202,63,22,.2)">
+          <span class="arch-chip" style="background:var(--orange)">Email Capture (Shared Mailbox)</span>
+          <span class="arch-chip" style="background:var(--orange)">Hot Folder Monitoring</span>
+          <span class="arch-chip" style="background:var(--orange)">Scanner-to-SharePoint</span>
+          <span class="arch-chip" style="background:rgba(202,63,22,.6)">Manual Drag-and-Drop</span>
+          <span class="arch-chip" style="background:rgba(202,63,22,.6)">Teams Files Tab</span>
+        </div>
+      </div>
+      <div class="arch-conn"><div class="arch-conn-line"></div></div>
+      <div class="arch-row">
+        <div class="arch-tag-wrap"><div class="arch-tag" style="color:#7C3AED">AI<br>INTELLIGENCE</div></div>
+        <div class="arch-band" style="background:rgba(124,58,237,.06);border:1.5px solid rgba(124,58,237,.2)">
+          <span class="arch-chip" style="background:#7C3AED">SharePoint Premium OCR</span>
+          <span class="arch-chip" style="background:#7C3AED">AI Document Processing (Syntex)</span>
+          <span class="arch-chip" style="background:#7C3AED">Auto-Classification Models</span>
+          <span class="arch-chip" style="background:rgba(124,58,237,.6)">Content Assembly</span>
+          <span class="arch-chip" style="background:rgba(124,58,237,.6)">Copilot (Phase 2)</span>
+        </div>
+      </div>
+      <div class="arch-conn"><div class="arch-conn-line"></div></div>
+      <div class="arch-row">
+        <div class="arch-tag-wrap"><div class="arch-tag" style="color:var(--burg)">WORKFLOW<br>PROCESS</div></div>
+        <div class="arch-band" style="background:rgba(148,18,44,.06);border:1.5px solid rgba(148,18,44,.2)">
+          <span class="arch-chip" style="background:var(--burg)">Power Automate</span>
+          <span class="arch-chip" style="background:var(--burg)">Approval Routing (Sequential / Parallel)</span>
+          <span class="arch-chip" style="background:var(--burg)">SLA Escalation</span>
+          <span class="arch-chip" style="background:rgba(148,18,44,.6)">Teams Notifications</span>
+        </div>
+      </div>
+      <div class="arch-conn"><div class="arch-conn-line"></div></div>
+      <div class="arch-row">
+        <div class="arch-tag-wrap"><div class="arch-tag" style="color:#1D4ED8">GOVERNANCE<br>COMPLIANCE</div></div>
+        <div class="arch-band" style="background:rgba(29,78,216,.06);border:1.5px solid rgba(29,78,216,.2)">
+          <span class="arch-chip" style="background:#1D4ED8">Microsoft Purview — Retention Policies</span>
+          <span class="arch-chip" style="background:#1D4ED8">Sensitivity Labels</span>
+          <span class="arch-chip" style="background:#1D4ED8">DLP Policies</span>
+          <span class="arch-chip" style="background:rgba(29,78,216,.6)">Immutable Audit Trail</span>
+        </div>
+      </div>
+      <div class="arch-conn"><div class="arch-conn-line"></div></div>
+      <div class="arch-row">
+        <div class="arch-tag-wrap"><div class="arch-tag" style="color:var(--black)">STORAGE<br>SEARCH</div></div>
+        <div class="arch-band" style="background:rgba(16,13,8,.06);border:1.5px solid rgba(16,13,8,.15)">
+          <span class="arch-chip" style="background:var(--black)">SharePoint Document Libraries</span>
+          <span class="arch-chip" style="background:var(--black)">Managed Metadata (Term Store)</span>
+          <span class="arch-chip" style="background:var(--black)">Content Types</span>
+          <span class="arch-chip" style="background:rgba(16,13,8,.5)">Versioning</span>
+          <span class="arch-chip" style="background:rgba(16,13,8,.5)">Full-Text Search Index</span>
+        </div>
+      </div>
+      <div class="arch-conn"><div class="arch-conn-line"></div></div>
+      <div class="arch-row">
+        <div class="arch-tag-wrap"><div class="arch-tag" style="color:var(--grn)">INTEGRATION<br>SECURITY</div></div>
+        <div class="arch-band" style="background:rgba(22,163,74,.06);border:1.5px solid rgba(22,163,74,.25)">
+          <span class="arch-chip" style="background:var(--grn)">EPMS REST API (Custom Connector)</span>
+          <span class="arch-chip" style="background:var(--grn)">Microsoft Graph API</span>
+          <span class="arch-chip" style="background:var(--grn)">Microsoft Entra ID (Azure AD)</span>
+          <span class="arch-chip" style="background:rgba(22,163,74,.6)">Conditional Access + MFA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sn lt">06 / 16</div>
+</section>
+
+<!-- ═══ S6 INTELLIGENT SEARCH ═══ -->
+<section class="slide" id="s6" style="background:#fff">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">SEARCH AND DISCOVERY</div>
+    <div class="stitle">Find Any Document — <span>By What's Inside It</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 64px 0;height:510px">
+    <div>
+      <div style="background:#FFF5F4;border-radius:14px;padding:20px;height:100%;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <div class="ib ib-r">📁</div>
+          <div>
+            <div style="font-family:var(--fh);font-size:13px;font-weight:800;color:var(--red)">Today — With Doccept</div>
+            <div style="font-size:10px;color:var(--gray)">Search is a daily frustration</div>
+          </div>
+        </div>
+        <div class="step-row"><div class="snum" style="background:#DC2626">1</div><p style="font-family:var(--fb);font-size:11.5px;color:var(--black);line-height:1.4">Search matches filename and manually entered tags only — nothing inside the document</p></div>
+        <div class="step-row"><div class="snum" style="background:#DC2626">2</div><p style="font-family:var(--fb);font-size:11.5px;color:var(--black);line-height:1.4">Scanned PDFs and JPG invoices return zero results — their content is completely invisible</p></div>
+        <div class="step-row"><div class="snum" style="background:#DC2626">3</div><p style="font-family:var(--fb);font-size:11.5px;color:var(--black);line-height:1.4">Team spends hours browsing folder structures and asking colleagues instead of searching</p></div>
+        <div class="step-row"><div class="snum" style="background:#DC2626">4</div><p style="font-family:var(--fb);font-size:11.5px;color:var(--black);line-height:1.4">Metadata discipline breaks down fast — undiscoverable documents accumulate over time</p></div>
+        <div style="margin-top:auto;background:rgba(227,34,0,.08);border-radius:8px;padding:10px 12px">
+          <div style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--red)">Estimated impact: 30-90 minutes lost per team member per day</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="background:#F0FDF4;border-radius:14px;padding:20px;height:100%;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <div class="ib ib-sp">🔎</div>
+          <div>
+            <div style="font-family:var(--fh);font-size:13px;font-weight:800;color:var(--sp)">With SharePoint</div>
+            <div style="font-size:10px;color:var(--gray)">Every word, inside every document, indexed</div>
+          </div>
+        </div>
+        <div class="step-row"><div class="snum" style="background:var(--grn)">1</div><p style="font-family:var(--fb);font-size:11.5px;color:var(--black);line-height:1.4">Full-text index crawls inside every Word, Excel, and PDF document automatically</p></div>
+        <div class="step-row"><div class="snum" style="background:var(--grn)">2</div><p style="font-family:var(--fb);font-size:11.5px;color:var(--black);line-height:1.4">OCR makes every scanned invoice, contract, and handover certificate searchable by content</p></div>
+        <div class="step-row"><div class="snum" style="background:var(--grn)">3</div><p style="font-family:var(--fb);font-size:11.5px;color:var(--black);line-height:1.4">Managed metadata refiners: filter by property, document type, date range, status in one click</p></div>
+        <div class="step-row"><div class="snum" style="background:var(--grn)">4</div><p style="font-family:var(--fb);font-size:11.5px;color:var(--black);line-height:1.4">Phase 2 — Copilot: ask "show all leases expiring Q3 for Al Barsha properties" in natural language</p></div>
+        <div style="margin-top:auto">
+          <div style="background:var(--cream);border-radius:8px;padding:10px 12px;font-family:var(--fh);font-size:10px;color:var(--black)">
+            <span style="font-weight:700;color:var(--grn)">Demo scenario:</span> Search "Q3 maintenance invoice Al Barsha" — result in under 2 seconds, across all document types
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:6px 64px 0">
+    <div style="display:flex;align-items:center;gap:10px;background:var(--glt);border-radius:8px;padding:7px 14px;border:1px solid rgba(0,0,0,.07)">
+      <span style="font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);white-space:nowrap;flex-shrink:0">MICROSOFT STACK</span>
+      <div style="width:1px;height:14px;background:rgba(0,0,0,.12);flex-shrink:0"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">SharePoint Search</span><span class="tg-ootb">OOTB</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">SharePoint Premium — OCR</span><span class="tg-prem">PREMIUM</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Managed Metadata — Content Types</span><span class="tg-cfg">CONFIGURE</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Microsoft 365 Copilot</span><span style="background:#6D28D9;color:#fff;padding:2px 7px;border-radius:4px;font-size:8px;font-weight:700">PHASE 2</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:6px 64px 0">
+    <div class="dq"><div class="dq-lbl">Discovery Question</div><p>When your team needs a specific contract or invoice, how long does it typically take to find it? And how often do they give up and ask a colleague instead of searching?</p></div>
+  </div>
+  <div class="sn lt">07 / 16</div>
+</section>
+
+<!-- ═══ S7 AUTO INGESTION ═══ -->
+<section class="slide" id="s7" style="background:var(--glt)">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">DOCUMENT CAPTURE</div>
+    <div class="stitle">Documents Filed <span>Automatically</span> — From Every Source</div>
+    <div class="ssub">Power Automate watches every inbound channel. No manual upload. No missed filings.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 64px 0">
+    <div style="background:#fff;border-radius:14px;padding:18px;border-top:3px solid var(--sp)">
+      <div style="font-size:28px;margin-bottom:10px">📧</div>
+      <div style="font-family:var(--fh);font-size:13px;font-weight:800;color:var(--black);margin-bottom:8px">Email</div>
+      <div class="step-row"><div class="snum" style="background:var(--sp)">1</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">Shared mailbox monitored by Power Automate 24/7</p></div>
+      <div class="step-row"><div class="snum" style="background:var(--sp)">2</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">Attachments extracted, metadata from subject and sender</p></div>
+      <div class="step-row"><div class="snum" style="background:var(--sp)">3</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">Filed to correct library, OCR triggered, indexed</p></div>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:18px;border-top:3px solid var(--orange)">
+      <div style="font-size:28px;margin-bottom:10px">📁</div>
+      <div style="font-family:var(--fh);font-size:13px;font-weight:800;color:var(--black);margin-bottom:8px">Network Folder</div>
+      <div class="step-row"><div class="snum" style="background:var(--orange)">1</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">Designated SharePoint drop zone monitored as hot folder</p></div>
+      <div class="step-row"><div class="snum" style="background:var(--orange)">2</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">New file detected — AI classification runs immediately</p></div>
+      <div class="step-row"><div class="snum" style="background:var(--orange)">3</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">Moved to correct library with metadata applied</p></div>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:18px;border-top:3px solid var(--burg)">
+      <div style="font-size:28px;margin-bottom:10px">🖨️</div>
+      <div style="font-family:var(--fh);font-size:13px;font-weight:800;color:var(--black);margin-bottom:8px">Scanner</div>
+      <div class="step-row"><div class="snum" style="background:var(--burg)">1</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">Scan-to-email or direct SharePoint upload from TWAIN scanner</p></div>
+      <div class="step-row"><div class="snum" style="background:var(--burg)">2</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">OCR extracts all text from scanned images immediately</p></div>
+      <div class="step-row"><div class="snum" style="background:var(--burg)">3</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">AI extracts metadata fields, routes to approval if required</p></div>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:18px;border-top:3px solid var(--black)">
+      <div style="font-size:28px;margin-bottom:10px">📱</div>
+      <div style="font-family:var(--fh);font-size:13px;font-weight:800;color:var(--black);margin-bottom:8px">Mobile Field Capture</div>
+      <div class="step-row"><div class="snum" style="background:var(--black)">1</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">Property manager photographs handover certificate on site</p></div>
+      <div class="step-row"><div class="snum" style="background:var(--black)">2</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">SharePoint Mobile App uploads and tags with property reference</p></div>
+      <div class="step-row"><div class="snum" style="background:var(--black)">3</div><p style="font-family:var(--fb);font-size:10.5px;color:var(--black);line-height:1.4">Available in the office immediately — no paper trail needed</p></div>
+    </div>
+  </div>
+  <div style="padding:8px 64px 0">
+    <div style="display:flex;align-items:center;gap:10px;background:var(--glt);border-radius:8px;padding:7px 14px;border:1px solid rgba(0,0,0,.07)">
+      <span style="font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);white-space:nowrap;flex-shrink:0">MICROSOFT STACK</span>
+      <div style="width:1px;height:14px;background:rgba(0,0,0,.12);flex-shrink:0"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Power Automate — Hot Folder + Email Flows</span><span class="tg-cfg">CONFIGURE</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Exchange Online — Shared Mailbox</span><span class="tg-ootb">OOTB</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">SharePoint Online — Document Libraries</span><span class="tg-ootb">OOTB</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">SharePoint Mobile App — Field Capture</span><span class="tg-ootb">OOTB</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:6px 64px 0">
+    <div class="dq"><div class="dq-lbl">Discovery Question</div><p>What percentage of your documents arrive by email today? And how are scanned documents currently handled — scan to email, scan to folder, or manually uploaded one by one?</p></div>
+  </div>
+  <div class="sn lt">08 / 16</div>
+</section>
+
+<!-- ═══ S8 AI METADATA EXTRACTION ═══ -->
+<section class="slide" id="s8" style="background:#fff">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">AI INTELLIGENCE</div>
+    <div class="stitle">Every Document <span>Tagged Automatically</span> — Without Human Effort</div>
+    <div class="ssub">SharePoint Premium trains on your document types and extracts the right fields every time a document is ingested.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 36px 1fr;gap:0;padding:14px 64px 0;align-items:start">
+    <div style="background:var(--glt);border-radius:14px;padding:20px">
+      <div style="font-family:var(--fh);font-size:11px;font-weight:700;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">INPUT — Scanned Invoice JPG</div>
+      <div style="background:#fff;border:2px dashed rgba(0,0,0,.1);border-radius:10px;padding:16px;text-align:center;margin-bottom:14px">
+        <div style="font-size:36px;margin-bottom:6px">🧾</div>
+        <div style="font-family:var(--fh);font-size:12px;font-weight:600;color:var(--gray)">invoice_scan_042026.jpg</div>
+        <div style="font-family:var(--fb);font-size:10px;color:#9CA3AF;margin-top:4px">Scanned image — no text layer</div>
+      </div>
+      <div style="font-family:var(--fh);font-size:10.5px;font-weight:600;color:var(--black);margin-bottom:4px">Before SharePoint:</div>
+      <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.6">Employee opens Doccept, uploads manually, types vendor name from memory (if they remember), leaves amount blank. Document filed under wrong category 30% of the time.</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;height:300px">
+      <div style="font-size:22px;color:var(--red);font-weight:700">→</div>
+    </div>
+    <div style="background:var(--glt);border-radius:14px;padding:20px">
+      <div style="font-family:var(--fh);font-size:11px;font-weight:700;color:var(--grn);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">AI EXTRACTS — Automatically Written to SharePoint</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:9px 12px;border-left:3px solid var(--grn)">
+          <span style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px">Document Type</span>
+          <span style="font-family:var(--fb);font-size:11.5px;color:var(--black);font-weight:600">Invoice</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:9px 12px;border-left:3px solid var(--grn)">
+          <span style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px">Vendor Name</span>
+          <span style="font-family:var(--fb);font-size:11.5px;color:var(--black);font-weight:600">Al Barsha Properties LLC</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:9px 12px;border-left:3px solid var(--grn)">
+          <span style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px">Invoice Date</span>
+          <span style="font-family:var(--fb);font-size:11.5px;color:var(--black);font-weight:600">12 March 2026</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:9px 12px;border-left:3px solid var(--grn)">
+          <span style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px">Amount</span>
+          <span style="font-family:var(--fb);font-size:11.5px;color:var(--black);font-weight:600">AED 42,500</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:9px 12px;border-left:3px solid var(--grn)">
+          <span style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px">Property Ref</span>
+          <span style="font-family:var(--fb);font-size:11.5px;color:var(--black);font-weight:600">ABP-2026-447</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:9px 12px;border-left:3px solid var(--grn)">
+          <span style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px">Category</span>
+          <span style="font-family:var(--fb);font-size:11.5px;color:var(--black);font-weight:600">Finance / Payables</span>
+        </div>
+      </div>
+      <div style="margin-top:10px;background:rgba(22,163,74,.1);border-radius:8px;padding:8px 12px">
+        <div style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--grn)">Auto-routed to Finance approval workflow. No human tagging required.</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:6px 64px 0">
+    <div style="display:flex;align-items:center;gap:10px;background:var(--glt);border-radius:8px;padding:7px 14px;border:1px solid rgba(0,0,0,.07)">
+      <span style="font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);white-space:nowrap;flex-shrink:0">MICROSOFT STACK</span>
+      <div style="width:1px;height:14px;background:rgba(0,0,0,.12);flex-shrink:0"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">SharePoint Premium — Document Processing</span><span class="tg-prem">PREMIUM</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Azure AI Document Intelligence</span><span class="tg-prem">PREMIUM</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">SharePoint Premium — Auto-Classification</span><span class="tg-prem">PREMIUM</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Power Automate — Post-Tagging Routing</span><span class="tg-cfg">CONFIGURE</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:6px 64px 0">
+    <div class="dq"><div class="dq-lbl">Discovery Question</div><p>How many different document types does your team handle — leases, invoices, HR records, NOCs? And who is currently responsible for manual tagging, and how consistently is it done?</p></div>
+  </div>
+  <div class="sn lt">09 / 16</div>
+</section>
+
+<!-- ═══ S9 APPROVAL WORKFLOWS ═══ -->
+<section class="slide" id="s9" style="background:var(--glt)">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">WORKFLOW AUTOMATION</div>
+    <div class="stitle">Approvals That <span>Move at Business Speed</span></div>
+    <div class="ssub">Power Automate routes every document to the right approver — with notifications, escalation, and a complete audit trail.</div>
+  </div>
+  <div style="padding:14px 64px 0">
+    <!-- Flow -->
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:16px">
+      <div style="flex:1;background:#fff;border-radius:10px;padding:12px;text-align:center;border-top:3px solid var(--burg)">
+        <div style="font-size:20px;margin-bottom:4px">📄</div>
+        <div style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--black)">Document Filed</div>
+        <div style="font-family:var(--fb);font-size:9px;color:var(--gray);margin-top:2px">Auto-ingested or uploaded</div>
+      </div>
+      <div style="color:var(--red);font-size:16px;font-weight:700">→</div>
+      <div style="flex:1;background:#fff;border-radius:10px;padding:12px;text-align:center;border-top:3px solid var(--orange)">
+        <div style="font-size:20px;margin-bottom:4px">⚙️</div>
+        <div style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--black)">Workflow Triggered</div>
+        <div style="font-family:var(--fb);font-size:9px;color:var(--gray);margin-top:2px">Power Automate detects doc type</div>
+      </div>
+      <div style="color:var(--red);font-size:16px;font-weight:700">→</div>
+      <div style="flex:1;background:#fff;border-radius:10px;padding:12px;text-align:center;border-top:3px solid var(--sp)">
+        <div style="font-size:20px;margin-bottom:4px">🔔</div>
+        <div style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--black)">Approver Notified</div>
+        <div style="font-family:var(--fb);font-size:9px;color:var(--gray);margin-top:2px">Teams card + email with doc preview</div>
+      </div>
+      <div style="color:var(--red);font-size:16px;font-weight:700">→</div>
+      <div style="flex:1;background:#fff;border-radius:10px;padding:12px;text-align:center;border-top:3px solid var(--grn)">
+        <div style="font-size:20px;margin-bottom:4px">✅</div>
+        <div style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--black)">Approved / Rejected</div>
+        <div style="font-family:var(--fb);font-size:9px;color:var(--gray);margin-top:2px">From Teams, email, or mobile</div>
+      </div>
+      <div style="color:var(--red);font-size:16px;font-weight:700">→</div>
+      <div style="flex:1;background:#fff;border-radius:10px;padding:12px;text-align:center;border-top:3px solid var(--black)">
+        <div style="font-size:20px;margin-bottom:4px">📋</div>
+        <div style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--black)">Audit Trail Recorded</div>
+        <div style="font-family:var(--fb);font-size:9px;color:var(--gray);margin-top:2px">Who, when, comment — immutable</div>
+      </div>
+    </div>
+    <!-- Features grid -->
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+      <div class="card card-red">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:4px">Sequential and Parallel Chains</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Route invoices below AED 50K to Finance Manager. Route above AED 50K to Finance Manager then CFO in sequence — configurable without code.</div>
+      </div>
+      <div class="card card-red">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:4px">Mobile Approval from Teams</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Approvers receive an adaptive card in Microsoft Teams. Approve or reject with a comment directly from mobile — no browser required.</div>
+      </div>
+      <div class="card card-red">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:4px">SLA Escalation</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">If no response within the defined SLA window, Power Automate automatically escalates to the approver's manager and sends a reminder.</div>
+      </div>
+      <div class="card card-red">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:4px">Complete Audit Trail</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Every approval decision is logged with timestamp, approver identity, and comment. Exportable for regulatory review or dispute resolution.</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:6px 64px 0">
+    <div style="display:flex;align-items:center;gap:10px;background:var(--glt);border-radius:8px;padding:7px 14px;border:1px solid rgba(0,0,0,.07)">
+      <span style="font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);white-space:nowrap;flex-shrink:0">MICROSOFT STACK</span>
+      <div style="width:1px;height:14px;background:rgba(0,0,0,.12);flex-shrink:0"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Power Automate — Approval Workflows</span><span class="tg-cfg">CONFIGURE</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Microsoft Teams — Adaptive Card Notifications</span><span class="tg-ootb">OOTB</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">SharePoint Online — Approval Tracking</span><span class="tg-ootb">OOTB</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Microsoft Purview — Audit Trail</span><span class="tg-cfg">M365 E3</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:6px 64px 0">
+    <div class="dq"><div class="dq-lbl">Discovery Question</div><p>What is your current approval process for a lease contract or high-value invoice? And how often do documents get stuck waiting with no visibility on their status?</p></div>
+  </div>
+  <div class="sn lt">10 / 16</div>
+</section>
+
+<!-- ═══ S10 ERP INTEGRATION ═══ -->
+<section class="slide" id="s10" style="background:#fff">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">ERP INTEGRATION</div>
+    <div class="stitle">SharePoint and <span>EPMS — Connected by Design</span></div>
+    <div class="ssub">Microsoft Graph API and Power Automate provide the integration bridge. EPMS API capability determines the implementation pattern.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;padding:14px 64px 0">
+    <div>
+      <div style="font-family:var(--fh);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-bottom:12px">INTEGRATION FLOW</div>
+      <div class="step-row" style="margin-bottom:12px">
+        <div class="snum" style="background:var(--sp);width:24px;height:24px">1</div>
+        <div style="background:rgba(3,131,135,.08);border-radius:10px;padding:10px 14px;flex:1;border-left:3px solid var(--sp)">
+          <div style="font-family:var(--fh);font-size:11px;font-weight:700;color:var(--black);margin-bottom:2px">Property record created in EPMS</div>
+          <div style="font-family:var(--fb);font-size:10px;color:var(--gray)">Tenant, property ID, lease reference logged in ePMS by eLinx</div>
+        </div>
+      </div>
+      <div class="step-row" style="margin-bottom:12px">
+        <div class="snum" style="background:var(--orange);width:24px;height:24px">2</div>
+        <div style="background:rgba(202,63,22,.08);border-radius:10px;padding:10px 14px;flex:1;border-left:3px solid var(--orange)">
+          <div style="font-family:var(--fh);font-size:11px;font-weight:700;color:var(--black);margin-bottom:2px">Power Automate webhook triggered</div>
+          <div style="font-family:var(--fb);font-size:10px;color:var(--gray)">EPMS calls Power Automate endpoint (or scheduled poll). Folder structure created in SharePoint pre-tagged with property metadata.</div>
+        </div>
+      </div>
+      <div class="step-row" style="margin-bottom:12px">
+        <div class="snum" style="background:var(--burg);width:24px;height:24px">3</div>
+        <div style="background:rgba(148,18,44,.08);border-radius:10px;padding:10px 14px;flex:1;border-left:3px solid var(--burg)">
+          <div style="font-family:var(--fh);font-size:11px;font-weight:700;color:var(--black);margin-bottom:2px">Documents filed and linked</div>
+          <div style="font-family:var(--fb);font-size:10px;color:var(--gray)">Lease, invoices, NOCs filed under the property record. Tagged with tenant ID, lease reference, and property ID from EPMS.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="snum" style="background:var(--grn);width:24px;height:24px">4</div>
+        <div style="background:rgba(22,163,74,.08);border-radius:10px;padding:10px 14px;flex:1;border-left:3px solid var(--grn)">
+          <div style="font-family:var(--fh);font-size:11px;font-weight:700;color:var(--black);margin-bottom:2px">EPMS retrieves documents via Graph API</div>
+          <div style="font-family:var(--fb);font-size:10px;color:var(--gray)">EPMS calls Microsoft Graph API to retrieve any document linked to a property or tenant record — no manual search required.</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="background:var(--glt);border-radius:12px;padding:16px">
+        <div style="font-family:var(--fh);font-size:11px;font-weight:700;color:var(--black);margin-bottom:8px">Integration Technical Stack</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="badge bg-sp">Microsoft Graph API</span>
+          <span class="badge bg-o">Power Automate</span>
+          <span class="badge bg-b">Custom Connector</span>
+          <span class="badge bg-g">Azure AD OAuth 2.0</span>
+          <span class="badge bg-r">REST API (EPMS)</span>
+        </div>
+        <div style="margin-top:10px;font-family:var(--fb);font-size:10px;color:var(--gray);line-height:1.5">If EPMS does not have a published connector, Damco builds a custom Power Automate connector using the EPMS OpenAPI definition — a one-time development effort. No middleware platform required.</div>
+      </div>
+      <div class="dq dq-crit">
+        <div class="dq-lbl">Critical — Action Required</div>
+        <p>Does ePMS by eLinx Infotech expose a REST API? This is the single factor that determines integration complexity and timeline. Can you confirm with your IT team or with eLinx directly?</p>
+      </div>
+      <div style="background:#FFF7ED;border-radius:10px;padding:12px 14px;border-left:3px solid var(--yellow)">
+        <div style="font-family:var(--fh);font-size:10px;font-weight:700;color:var(--orange);margin-bottom:4px">If No Public API Exists</div>
+        <div style="font-family:var(--fb);font-size:10px;color:var(--black);line-height:1.5">Integration falls back to a file-link model — SharePoint documents manually tagged with EPMS reference numbers and retrieved by search. Functional but not automated. We scope the right approach once API status is confirmed.</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:6px 64px 0">
+    <div style="display:flex;align-items:center;gap:10px;background:var(--glt);border-radius:8px;padding:7px 14px;border:1px solid rgba(0,0,0,.07)">
+      <span style="font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);white-space:nowrap;flex-shrink:0">MICROSOFT STACK</span>
+      <div style="width:1px;height:14px;background:rgba(0,0,0,.12);flex-shrink:0"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Microsoft Graph API</span><span class="tg-cust">CUSTOM DEV</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Power Automate — Custom Connector</span><span class="tg-cust">CUSTOM DEV</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Microsoft Entra ID — OAuth 2.0</span><span class="tg-ootb">OOTB</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sn lt">11 / 16</div>
+</section>
+
+<!-- ═══ S11 RETENTION AND COMPLIANCE ═══ -->
+<section class="slide" id="s11" style="background:var(--glt)">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">GOVERNANCE AND COMPLIANCE</div>
+    <div class="stitle">Compliant by Design — <span>UAE Data Residency Included</span></div>
+    <div class="ssub">Microsoft Purview enforces retention, protects sensitive data, and provides an immutable audit trail. All within the UAE / GCC data region.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 64px 0">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:var(--fh);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--burg);margin-bottom:2px">MICROSOFT PURVIEW CAPABILITIES</div>
+      <div class="card" style="border-left:3px solid var(--burg)">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:3px">Retention Policies by Document Type</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Leases retained 10 years after expiry. HR records 7 years. Invoices 5 years. Policies applied at library or content type level — no manual action required.</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--burg)">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:3px">Event-Based Retention</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Retention clock starts when the lease terminates — not when the document was created. Power Automate triggers the event. Purview starts the countdown.</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--burg)">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:3px">Sensitivity Labels and DLP</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Documents containing Emirates ID or passport data automatically labelled Confidential. DLP blocks external sharing of sensitive records. No accidental email of protected documents.</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--burg)">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:3px">Immutable Audit Trail</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Every document action — view, download, edit, share, delete — logged with user identity, timestamp, and location. Exportable for regulatory review.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:var(--fh);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sp);margin-bottom:2px">UAE / REAL ESTATE COMPLIANCE</div>
+      <div class="card" style="border-left:3px solid var(--sp)">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:3px">RERA 90-Day Notice Automation</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Lease expiry dates stored as managed metadata. Power Automate fires alerts to the responsible property manager at 90, 60, and 30 days — required by Dubai Law 26/2007.</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--sp)">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:3px">Ejari and DLD Document Package</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Structured document set per tenancy: Ejari certificate, tenancy contract, title deed, RERA forms. SharePoint content type template ensures completeness per property.</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--sp)">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:3px">UAE Data Residency — GCC Region</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Microsoft 365 data stored in Microsoft's UAE North or UAE Central data centres. Documents never leave the region. Full UAE PDPL compliance for personal data stored in the DMS.</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--sp)">
+        <div style="font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--black);margin-bottom:3px">Legal Hold Capability</div>
+        <div style="font-family:var(--fb);font-size:10.5px;color:var(--gray);line-height:1.4">Place specific documents on legal hold during a dispute — prevents modification or deletion regardless of retention policy. Compliant with e-discovery requirements.</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:6px 64px 0">
+    <div style="display:flex;align-items:center;gap:10px;background:var(--glt);border-radius:8px;padding:7px 14px;border:1px solid rgba(0,0,0,.07)">
+      <span style="font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);white-space:nowrap;flex-shrink:0">MICROSOFT STACK</span>
+      <div style="width:1px;height:14px;background:rgba(0,0,0,.12);flex-shrink:0"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Microsoft Purview — Retention Policies</span><span style="background:#DBEAFE;color:#1D4ED8;padding:2px 7px;border-radius:4px;font-size:8px;font-weight:700;white-space:nowrap;font-family:var(--fh)">M365 E3</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Microsoft Purview — Sensitivity Labels + DLP</span><span style="background:#DBEAFE;color:#1D4ED8;padding:2px 7px;border-radius:4px;font-size:8px;font-weight:700;white-space:nowrap;font-family:var(--fh)">M365 E3</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">Power Automate — Expiry Alerts</span><span class="tg-cfg">CONFIGURE</span></div>
+        <span style="color:rgba(0,0,0,.15)">|</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-family:var(--fh);font-size:9.5px;font-weight:600;color:var(--black)">SharePoint Online — Audit Trail</span><span class="tg-ootb">OOTB</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sn lt">12 / 16</div>
+</section>
+
+<!-- ═══ S12 BEFORE AND AFTER ═══ -->
+<section class="slide" id="s12" style="background:#fff">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;height:100%">
+    <div class="ba-col ba-col-b">
+      <div style="margin-top:28px"></div>
+      <div class="slbl" style="color:var(--red)">BEFORE — DOCCEPT ERA</div>
+      <div class="ba-hd" style="color:var(--red);border-color:rgba(227,34,0,.2)">How your team works today</div>
+      <div class="ba-row"><div class="ba-icon">🔁</div><div class="ba-text">Manual upload for every document — employee logs in to Doccept for each file</div></div>
+      <div class="ba-row"><div class="ba-icon">🔍</div><div class="ba-text">Keyword search misses content inside documents — scanned files return nothing</div></div>
+      <div class="ba-row"><div class="ba-icon">✉️</div><div class="ba-text">Approvals via email with no system tracking — documents get stuck, no visibility</div></div>
+      <div class="ba-row"><div class="ba-icon">🖥️</div><div class="ba-text">No mobile access — every document action requires a desk and a browser</div></div>
+      <div class="ba-row"><div class="ba-icon">🔌</div><div class="ba-text">Completely disconnected from Outlook and Teams — no integration whatsoever</div></div>
+      <div class="ba-row"><div class="ba-icon">🖧</div><div class="ba-text">On-premise server — no guaranteed uptime, no disaster recovery SLA</div></div>
+      <div class="ba-row"><div class="ba-icon">🌐</div><div class="ba-text">Arabic not supported — English-only interface in a UAE business environment</div></div>
+      <div class="ba-row"><div class="ba-icon">⏰</div><div class="ba-text">Lease expiry tracking is manual — missed notices create legal risk under RERA</div></div>
+      <div class="ba-row"><div class="ba-icon">🛠️</div><div class="ba-text">Every configuration change requires IT involvement or vendor support</div></div>
+    </div>
+    <div class="ba-col ba-col-a">
+      <div style="margin-top:28px"></div>
+      <div class="slbl" style="color:var(--grn)">AFTER — SHAREPOINT DMS</div>
+      <div class="ba-hd" style="color:var(--grn);border-color:rgba(22,163,74,.2)">How your team works with SharePoint</div>
+      <div class="ba-row"><div class="ba-icon">✅</div><div class="ba-text">Automatic ingestion from email, network folders, scanner, and mobile upload</div></div>
+      <div class="ba-row"><div class="ba-icon">✅</div><div class="ba-text">Full-text search inside every document — OCR makes scanned files searchable too</div></div>
+      <div class="ba-row"><div class="ba-icon">✅</div><div class="ba-text">Digital approval workflow with Teams notifications, escalation, and audit trail</div></div>
+      <div class="ba-row"><div class="ba-icon">✅</div><div class="ba-text">Full mobile app — field capture, review, and approval from anywhere on site</div></div>
+      <div class="ba-row"><div class="ba-icon">✅</div><div class="ba-text">Native Teams and Outlook integration — document work stays inside M365</div></div>
+      <div class="ba-row"><div class="ba-icon">✅</div><div class="ba-text">Microsoft 365 cloud — 99.9% SLA, UAE data region, geo-redundant</div></div>
+      <div class="ba-row"><div class="ba-icon">✅</div><div class="ba-text">Arabic interface and RTL content support built in to Microsoft 365</div></div>
+      <div class="ba-row"><div class="ba-icon">✅</div><div class="ba-text">Automated RERA alerts at 90 / 60 / 30 days before lease expiry — zero manual tracking</div></div>
+      <div class="ba-row"><div class="ba-icon">✅</div><div class="ba-text">Self-service admin — workflows, classification, and metadata configurable without vendor</div></div>
+    </div>
+  </div>
+  <div class="sn lt">13 / 16</div>
+</section>
+
+<!-- ═══ S13 DATA MIGRATION ═══ -->
+<section class="slide" id="s13" style="background:var(--glt)">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">MIGRATION APPROACH</div>
+    <div class="stitle">20,000 Documents — <span>Migrated Without Disruption</span></div>
+    <div class="ssub">A phased, AI-assisted migration from Doccept. Existing documents are enriched with metadata during the migration run — not just moved.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px 64px 0">
+    <div>
+      <div class="ph-hd" style="background:var(--sp)">Phase 1 — Assessment &nbsp; Weeks 1-2</div>
+      <div class="ph-body">
+        <div class="req-item"><div class="req-ck" style="background:rgba(3,131,135,.15);color:var(--sp);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Audit Doccept export capability — file export vs metadata export format</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(3,131,135,.15);color:var(--sp);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Map existing folder structure to SharePoint library architecture</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(3,131,135,.15);color:var(--sp);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Identify document types requiring OCR processing (scanned files)</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(3,131,135,.15);color:var(--sp);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Develop metadata mapping: Doccept fields to SharePoint columns</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(3,131,135,.15);color:var(--sp);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Define content type taxonomy: categories, sub-categories, metadata schema</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="ph-hd" style="background:var(--burg)">Phase 2 — Migration + Enrichment &nbsp; Weeks 3-5</div>
+      <div class="ph-body">
+        <div class="req-item"><div class="req-ck" style="background:rgba(148,18,44,.1);color:var(--burg);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Extract all 20,000 documents from Doccept in bulk</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(148,18,44,.1);color:var(--burg);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Run OCR pass on all scanned PDFs and image files — text extracted</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(148,18,44,.1);color:var(--burg);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">AI metadata generation for documents with no existing tags from Doccept</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(148,18,44,.1);color:var(--burg);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Load into SharePoint with enriched metadata and correct content types</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(148,18,44,.1);color:var(--burg);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Search index built automatically as documents are ingested</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="ph-hd" style="background:var(--grn)">Phase 3 — Validation + Cutover &nbsp; Week 6</div>
+      <div class="ph-body">
+        <div class="req-item"><div class="req-ck" style="background:rgba(22,163,74,.12);color:var(--grn);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Spot-check 10% of migrated documents for accuracy</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(22,163,74,.12);color:var(--grn);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Search validation — confirm all content indexed and findable</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(22,163,74,.12);color:var(--grn);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">User acceptance sign-off with Binham team</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(22,163,74,.12);color:var(--grn);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Doccept decommissioned — SharePoint is the single system of record</div></div>
+        <div class="req-item"><div class="req-ck" style="background:rgba(22,163,74,.12);color:var(--grn);border-radius:5px;width:18px;height:18px;font-size:10px">→</div><div class="req-text">Parallel run period available if required for user confidence</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:10px 64px 0">
+    <div class="dq"><div class="dq-lbl">Key Risk Note</div><p>Migration effort depends on Doccept's export format. If export is file-only with no metadata, AI enrichment handles classification during the migration run — documents arrive in SharePoint better tagged than they were in Doccept. Timeline estimate: 4-6 weeks for 20,000 documents.</p></div>
+  </div>
+  <div class="sn lt">14 / 16</div>
+</section>
+
+<!-- ═══ S14 IMPLEMENTATION PHASES ═══ -->
+<section class="slide" id="s14" style="background:#fff">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">DELIVERY PLAN</div>
+    <div class="stitle">Implementation in <span>Three Phases</span> — Configured for Binham</div>
+    <div class="ssub">Foundation first, intelligence second, migration and go-live third. Each phase delivers value independently.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px 64px 0">
+    <div>
+      <div class="ph-hd" style="background:var(--sp)">Phase 1 — Foundation &nbsp; Weeks 1-4</div>
+      <div class="ph-body" style="background:rgba(3,131,135,.04)">
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">SharePoint site structure and document libraries built</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">Managed metadata Term Store — Binham vocabulary and taxonomy</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">Content types per document category (Lease, Invoice, HR, Property)</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">RBAC configured — Azure AD groups mapped to roles</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">Outlook and Teams integration live</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">SharePoint Mobile app configured and tested</div></div>
+        <div style="margin-top:10px;padding:8px 10px;background:rgba(3,131,135,.1);border-radius:6px">
+          <div style="font-family:var(--fh);font-size:9.5px;font-weight:700;color:var(--sp)">Deliverable: Core DMS live and usable for new documents from Day 28</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="ph-hd" style="background:var(--burg)">Phase 2 — Intelligence &nbsp; Weeks 5-10</div>
+      <div class="ph-body" style="background:rgba(148,18,44,.03)">
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">SharePoint Premium AI models trained on Binham document types</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">Power Automate ingestion flows — email, hot folder, scanner</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">Approval workflows configured per document type and threshold</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">RERA lease expiry alerts configured (90/60/30 days)</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">EPMS integration built — pending API confirmation</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">Purview retention policies and sensitivity labels applied</div></div>
+        <div style="margin-top:10px;padding:8px 10px;background:rgba(148,18,44,.08);border-radius:6px">
+          <div style="font-family:var(--fh);font-size:9.5px;font-weight:700;color:var(--burg)">Deliverable: Full AI and workflow capability live — documents auto-tagged and routed</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="ph-hd" style="background:var(--grn)">Phase 3 — Migration and Launch &nbsp; Weeks 11-14</div>
+      <div class="ph-body" style="background:rgba(22,163,74,.03)">
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">Data migration from Doccept (AI-enriched during transfer)</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">All 20,000 legacy documents available in SharePoint with full-text search</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">Admin training — IT team configured as platform admins</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">End-user training — all users onboarded across Teams, Outlook, Mobile</div></div>
+        <div class="req-item"><div class="req-ck req-ck-g">✓</div><div class="req-text">Go-live with parallel run — Doccept decommissioned at sign-off</div></div>
+        <div class="req-item" style="opacity:.6"><div class="req-ck req-ck-q">→</div><div class="req-text">Post-launch: Copilot integration and Power BI portfolio dashboard (Phase 2)</div></div>
+        <div style="margin-top:10px;padding:8px 10px;background:rgba(22,163,74,.1);border-radius:6px">
+          <div style="font-family:var(--fh);font-size:9.5px;font-weight:700;color:var(--grn)">Deliverable: Full go-live. Doccept decommissioned. Binham fully on SharePoint DMS.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:10px 64px 0">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+      <div style="background:var(--glt);border-radius:8px;padding:10px;text-align:center"><div style="font-family:var(--fh);font-size:18px;font-weight:800;color:var(--red)">14</div><div style="font-family:var(--fb);font-size:9.5px;color:var(--gray)">Weeks to go-live</div></div>
+      <div style="background:var(--glt);border-radius:8px;padding:10px;text-align:center"><div style="font-family:var(--fh);font-size:18px;font-weight:800;color:var(--burg)">20K+</div><div style="font-family:var(--fb);font-size:9.5px;color:var(--gray)">Documents migrated</div></div>
+      <div style="background:var(--glt);border-radius:8px;padding:10px;text-align:center"><div style="font-family:var(--fh);font-size:18px;font-weight:800;color:var(--sp)">99.9%</div><div style="font-family:var(--fb);font-size:9.5px;color:var(--gray)">Microsoft SLA</div></div>
+      <div style="background:var(--glt);border-radius:8px;padding:10px;text-align:center"><div style="font-family:var(--fh);font-size:18px;font-weight:800;color:var(--grn)">0</div><div style="font-family:var(--fb);font-size:9.5px;color:var(--gray)">New vendors to manage</div></div>
+    </div>
+  </div>
+  <div class="sn lt">15 / 16</div>
+</section>
+
+<!-- ═══ S15 WHY SHAREPOINT + DAMCO ═══ -->
+<section class="slide" id="s15" style="background:var(--black)">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 20% 50%,rgba(148,18,44,.3) 0%,transparent 65%)"></div>
+  <div class="bar"></div><div class="brand dk">DAMCO</div>
+  <div style="position:absolute;top:0;left:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--red),var(--burg))"></div>
+  <div style="padding:50px 80px 0;position:relative;z-index:2">
+    <div class="slbl w">THE CASE FOR SHAREPOINT + DAMCO</div>
+    <div class="stitle w" style="font-size:34px;margin-bottom:28px">Why This Is the <span>Right Platform</span><br>for Binham Group</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="card-w" style="border-left:3px solid var(--red)">
+        <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--red);margin-bottom:4px">No New Vendor to Manage</div>
+        <div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.65);line-height:1.5">Built entirely on Microsoft 365 — a platform your organisation already uses and trusts. No new license relationship, no new support contract, no vendor dependency outside Microsoft.</div>
+      </div>
+      <div class="card-w" style="border-left:3px solid var(--yellow)">
+        <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--yellow);margin-bottom:4px">AI-Ready Today — Not Tomorrow</div>
+        <div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.65);line-height:1.5">SharePoint Premium provides OCR and AI metadata extraction without any third-party AI platform. Copilot natural language search is available as an add-on on the same platform — no migration required.</div>
+      </div>
+      <div class="card-w" style="border-left:3px solid var(--sp)">
+        <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--sp);margin-bottom:4px">UAE Data Residency — Guaranteed</div>
+        <div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.65);line-height:1.5">Documents stored in Microsoft's UAE North / UAE Central data centres. Data never leaves the region. Full compliance with UAE PDPL and data sovereignty requirements from Day 1.</div>
+      </div>
+      <div class="card-w" style="border-left:3px solid var(--orange)">
+        <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--orange);margin-bottom:4px">Future-Proof on a Single Platform</div>
+        <div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.65);line-height:1.5">As Binham grows — more users, more document types, video files, new portfolios — SharePoint scales without a platform change. Copilot, Power BI, and AI Builder integrate natively on the same tenant.</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:20px">
+      <div style="font-family:var(--fh);font-size:28px;font-weight:800;color:var(--red);flex-shrink:0">DAMCO</div>
+      <div style="width:1px;height:40px;background:rgba(255,255,255,.15);flex-shrink:0"></div>
+      <div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.6);line-height:1.6">Damco does not deploy a generic out-of-the-box DMS. We configure SharePoint specifically for Binham — your document categories, your approval chains, your EPMS integration, your RERA compliance requirements. The platform is Microsoft. The implementation is built for you.</div>
+    </div>
+  </div>
+  <div class="sn dk">16 / 16</div>
+</section>
+
+
+
+<!-- ═══ APPENDIX DIVIDER ═══ -->
+<section class="slide" id="sA0" style="background:var(--black)">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 50%,rgba(148,18,44,.2) 0%,transparent 70%)"></div>
+  <div class="bar"></div>
+  <div class="brand dk">DAMCO</div>
+  <div style="position:absolute;top:50%;left:80px;transform:translateY(-50%)">
+    <div style="font-family:var(--fh);font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px">APPENDIX</div>
+    <div style="font-family:var(--fh);font-size:48px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px">Competitive<br><span style="color:var(--red)">Battle Cards</span></div>
+    <div style="font-family:var(--fb);font-size:14px;color:rgba(255,255,255,.45);line-height:1.6">Two independent comparisons across all DMS systems evaluated by Binham Group.<br>Based on vendor documentation and independent web research. May 2026.</div>
+    <div style="margin-top:32px;display:flex;gap:16px">
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 20px;min-width:180px">
+        <div style="font-family:var(--fh);font-size:9px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:6px">A1</div>
+        <div style="font-family:var(--fh);font-size:13px;font-weight:700;color:#fff">Feature Comparison</div>
+        <div style="font-family:var(--fb);font-size:10px;color:rgba(255,255,255,.35);margin-top:3px">20 features across 5 systems</div>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 20px;min-width:180px">
+        <div style="font-family:var(--fh);font-size:9px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:6px">A2</div>
+        <div style="font-family:var(--fh);font-size:13px;font-weight:700;color:#fff">Adoption Comparison</div>
+        <div style="font-family:var(--fb);font-size:10px;color:rgba(255,255,255,.35);margin-top:3px">UI, mobile, Arabic, training, go-live</div>
+      </div>
+    </div>
+  </div>
+  <div class="sn dk">APPENDIX</div>
+</section>
+
+<!-- ═══ A1 FEATURE COMPARISON ═══ -->
+<section class="slide" id="sA1" style="background:#fff">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">APPENDIX A1 — COMPETITIVE BATTLE CARD</div>
+    <div class="stitle">Feature <span>Comparison</span> — All Evaluated Systems</div>
+    <div class="ssub">Based on vendor documentation and independent web research. May 2026. &nbsp;NC = Not Confirmed in any public source.</div>
+  </div>
+  <div style="padding:6px 64px 0">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap">
+      <span style="font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray)">KEY:</span>
+      <span class="tg-ootb">OOTB</span><span style="font-size:8px;color:var(--gray)">Out-of-the-box</span>
+      <span class="tg-cfg" style="margin-left:5px">CFG</span><span style="font-size:8px;color:var(--gray)">Configurable (no extra cost)</span>
+      <span class="tg-prem" style="margin-left:5px">ADD-ON</span><span style="font-size:8px;color:var(--gray)">Additional license / module required</span>
+      <span class="tg-cust" style="margin-left:5px">PARTIAL</span><span style="font-size:8px;color:var(--gray)">Partial support</span>
+      <span class="tg-no" style="margin-left:5px">NO</span><span style="font-size:8px;color:var(--gray)">Not available</span>
+      <span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff;margin-left:5px">NC</span><span style="font-size:8px;color:var(--gray)">Not confirmed publicly</span>
+    </div>
+    <table style="font-size:9px">
+      <thead>
+        <tr>
+          <th class="th-lt" style="width:205px">Feature</th>
+          <th class="th-sp" style="text-align:center;width:190px">SharePoint 365 &#9733; Recommended</th>
+          <th class="th-g" style="text-align:center;width:160px">Doccept (Current)</th>
+          <th style="background:#7B1A2E;color:#fff;text-align:center;width:160px">Omnidocs (Newgen)</th>
+          <th class="th-g" style="text-align:center;width:148px">Sunsmart</th>
+          <th class="th-g" style="text-align:center;width:148px">OpenKM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="6" style="background:#F1F5F9;font-family:var(--fh);font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#475569;padding:3px 10px">MUST REQUIREMENTS</td></tr>
+        <tr><td style="font-weight:600">AI Content Search</td><td style="text-align:center"><span class="tg-ootb">OOTB</span> <span style="font-size:7.5px;color:var(--gray)">(semantic = Copilot licence)</span></td><td style="text-align:center"><span class="tg-cust">PARTIAL — keyword only, no semantic search</span></td><td style="text-align:center"><span class="tg-cfg">OOTB (basic) · AI/semantic = Enterprise ed.</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (Lucene)</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (Lucene)</span></td></tr>
+        <tr><td style="font-weight:600">OCR — PDF &amp; JPG</td><td style="text-align:center"><span class="tg-prem">ADD-ON* ($0.001/page)</span></td><td style="text-align:center"><span class="tg-cust">PARTIAL — limited formats</span></td><td style="text-align:center"><span class="tg-prem">ADD-ON (IDP module)</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (basic) / ADD-ON (zonal)</span></td></tr>
+        <tr><td style="font-weight:600">Auto Metadata Extraction</td><td style="text-align:center"><span class="tg-prem">ADD-ON* ($0.01–0.05/page)</span></td><td style="text-align:center"><span class="tg-no">NO</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (AI/GenAI)</span></td><td style="text-align:center"><span class="tg-cfg">CFG (via OCR)</span></td><td style="text-align:center"><span class="tg-cfg">CFG (AI-enhanced in Pro)</span></td></tr>
+        <tr><td style="font-weight:600">Auto Ingestion (email / folder)</td><td style="text-align:center"><span class="tg-cfg">CFG (Power Automate)</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (email + scanner; folder watch NC)</span></td><td style="text-align:center"><span class="tg-cfg">CFG / ADD-ON (module + config required)</span></td><td style="text-align:center"><span class="tg-cust">PARTIAL — email confirmed; hot folder NC</span></td><td style="text-align:center"><span class="tg-cfg">CFG (Pro/Cloud)</span></td></tr>
+        <tr><td style="font-weight:600">Approval Workflows</td><td style="text-align:center"><span class="tg-cfg">CFG (Power Automate)</span></td><td style="text-align:center"><span class="tg-cust">PARTIAL — basic only</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (serial + parallel)</span></td><td style="text-align:center"><span class="tg-prem">ADD-ON (Pro/Cloud only)</span></td></tr>
+        <tr><td style="font-weight:600">ERP / API Integration</td><td style="text-align:center"><span class="tg-cfg">CFG** (Power Automate Premium)</span></td><td style="text-align:center"><span class="tg-cust">PARTIAL — API type unclear</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (REST API)</span></td><td style="text-align:center"><span class="tg-cfg">CFG (adapters available)</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (~500 REST endpoints)</span></td></tr>
+        <tr><td style="font-weight:600">Role-Based Access Control</td><td style="text-align:center"><span class="tg-ootb">OOTB — granular</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td></tr>
+        <tr><td style="font-weight:600">Cloud + UAE Data Residency</td><td style="text-align:center"><span class="tg-ootb">OOTB &#10003; Azure UAE North</span></td><td style="text-align:center"><span class="tg-no">NO — server-based</span></td><td style="text-align:center"><span class="tg-no">NO — not confirmed</span></td><td style="text-align:center"><span class="tg-no">NO — not confirmed</span></td><td style="text-align:center"><span class="tg-no">NO — not confirmed</span></td></tr>
+        <tr><td colspan="6" style="background:#F1F5F9;font-family:var(--fh);font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#475569;padding:3px 10px">SHOULD REQUIREMENTS</td></tr>
+        <tr><td style="font-weight:600">Auto-Classification</td><td style="text-align:center"><span class="tg-prem">ADD-ON* (Syntex)</span></td><td style="text-align:center"><span class="tg-no">NO</span></td><td style="text-align:center"><span class="tg-prem">ADD-ON (GenAI/Enterprise)</span></td><td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC</span></td><td style="text-align:center"><span class="tg-prem">ADD-ON (Pro/Cloud)</span></td></tr>
+        <tr><td style="font-weight:600">Retention / Lifecycle</td><td style="text-align:center"><span class="tg-ootb">OOTB on M365 E3+</span> <span style="font-size:7.5px;color:var(--gray)">(not Business Standard)</span></td><td style="text-align:center"><span class="tg-cust">PARTIAL — basic only</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (DoD certified)</span></td><td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC</span></td><td style="text-align:center"><span class="tg-prem">ADD-ON (Pro/Cloud)</span></td></tr>
+        <tr><td style="font-weight:600">Outlook Integration</td><td style="text-align:center"><span class="tg-ootb">OOTB — native</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (plugin)</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (add-in)</span></td><td style="text-align:center"><span class="tg-cust">PARTIAL — notifications only</span></td><td style="text-align:center"><span class="tg-cfg">CFG (Pro/Cloud)</span></td></tr>
+        <tr><td style="font-weight:600">Digital Signatures</td><td style="text-align:center"><span class="tg-prem">ADD-ON (eSignature)</span></td><td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC</span></td><td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-prem">ADD-ON (Pro/Cloud)</span></td></tr>
+        <tr><td style="font-weight:600">Version Control + Audit Trail</td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td></tr>
+        <tr><td colspan="6" style="background:#F1F5F9;font-family:var(--fh);font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#475569;padding:3px 10px">BINHAM ADDITIONAL REQUIREMENTS</td></tr>
+        <tr><td style="font-weight:600">Watermark</td><td style="text-align:center"><span class="tg-cfg">CFG (Purview labels)</span></td><td style="text-align:center"><span class="tg-no">NO</span></td><td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-prem">ADD-ON (Pro/Cloud only)</span></td></tr>
+        <tr><td style="font-weight:600">Barcode / QR Code</td><td style="text-align:center"><span class="tg-cust">PARTIAL — IMP deprecated Jan 2026; QR + scanning = 3rd party</span></td><td style="text-align:center"><span class="tg-no">NO</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (IDP capture)</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-prem">ADD-ON (Pro/Cloud only)</span></td></tr>
+        <tr><td style="font-weight:600">External Link with Expiry</td><td style="text-align:center"><span class="tg-ootb">OOTB — configurable</span></td><td style="text-align:center"><span class="tg-no">NO</span></td><td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC</span></td><td style="text-align:center"><span class="tg-no">NO</span></td><td style="text-align:center"><span class="tg-cfg">CFG (Pro/Cloud transmittal)</span></td></tr>
+        <tr><td style="font-weight:600">AutoCAD Preview</td><td style="text-align:center"><span class="tg-cust">PARTIAL (AutoCAD Web App)</span></td><td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC</span></td><td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC</span></td><td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC</span></td><td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC</span></td></tr>
+        <tr><td style="font-weight:600">Online Forms</td><td style="text-align:center"><span class="tg-cfg">CFG (Forms / Power Apps)</span></td><td style="text-align:center"><span class="tg-no">NO</span></td><td style="text-align:center"><span class="tg-no">NC</span></td><td style="text-align:center"><span class="tg-no">NO</span></td><td style="text-align:center"><span class="tg-cfg">CFG (Pro/Cloud workflow forms)</span></td></tr>
+        <tr><td style="font-weight:600">Dashboard / KPIs</td><td style="text-align:center"><span class="tg-cust">PARTIAL OOTB</span> <span style="font-size:7.5px;color:var(--gray)">(Quick Chart · site analytics); enterprise KPIs = Power BI Pro***</span></td><td style="text-align:center"><span class="tg-cust">PARTIAL — basic reports</span></td><td style="text-align:center"><span class="tg-ootb">OOTB (multi-tier)</span></td><td style="text-align:center"><span class="tg-ootb">OOTB</span></td><td style="text-align:center"><span class="tg-cust">PARTIAL (Jasper Reports)</span></td></tr>
+      </tbody>
+    </table>
+    <div style="font-family:var(--fb);font-size:7.5px;color:var(--gray);margin-top:4px;line-height:1.5">
+      *SharePoint Premium PAYG — OCR $0.001/page · Metadata extraction $0.01–0.05/page · Classification included in Syntex &nbsp;|&nbsp;
+      **Power Automate Premium required for ERP/premium connectors (+$15/user/month) &nbsp;|&nbsp;
+      ***Power BI Pro required for advanced dashboards (+$10/user/month) &nbsp;|&nbsp;
+      NC = Not confirmed in any public vendor or third-party source as of May 2026
+    </div>
+  </div>
+  <div class="sn lt">A1 / 2</div>
+</section>
+
+<!-- ═══ A2 ADOPTION COMPARISON ═══ -->
+<section class="slide" id="sA2" style="background:#fff">
+  <div class="bar"></div><div class="brand lt">DAMCO</div>
+  <div class="shd">
+    <div class="slbl">APPENDIX A2 — COMPETITIVE BATTLE CARD</div>
+    <div class="stitle">Adoption <span>Comparison</span> — Ease, Language, Mobile &amp; Go-Live</div>
+    <div class="ssub">Evaluated for Binham's context: 5 users, UAE, 1-month go-live target, non-technical staff, Arabic business environment.</div>
+  </div>
+  <div style="padding:8px 64px 0">
+    <table style="font-size:9.5px">
+      <thead>
+        <tr>
+          <th class="th-lt" style="width:185px">Dimension</th>
+          <th class="th-sp" style="text-align:center;width:196px">SharePoint 365 &#9733;</th>
+          <th class="th-g" style="text-align:center;width:162px">Doccept (Current)</th>
+          <th style="background:#7B1A2E;color:#fff;text-align:center;width:162px">Omnidocs (Newgen)</th>
+          <th class="th-g" style="text-align:center;width:152px">Sunsmart</th>
+          <th class="th-g" style="text-align:center;width:152px">OpenKM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:600">UI — Non-Technical Users</td>
+          <td>Modern, familiar Microsoft interface — lowest onboarding friction</td>
+          <td>Simple and clean — highest ease-of-use scores in reviews</td>
+          <td>Enterprise-grade — steep learning curve, not SMB-friendly</td>
+          <td>Moderate — "intuitive" in reviews but complex initial setup</td>
+          <td>Outdated GWT interface — daily use manageable, setup is not</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Mobile App</td>
+          <td style="text-align:center"><span class="tg-ootb">iOS + Android — full featured</span></td>
+          <td style="text-align:center"><span class="tg-no">Browser only — no native app</span></td>
+          <td style="text-align:center"><span class="tg-ootb">iOS + Android</span></td>
+          <td style="text-align:center"><span class="tg-cust">Basic iOS + Android — reviews flag weak mobile</span></td>
+          <td style="text-align:center"><span class="tg-cfg">Android confirmed · iOS unconfirmed</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Arabic Language UI</td>
+          <td style="text-align:center"><span class="tg-ootb">Full RTL Arabic &#10003;</span></td>
+          <td style="text-align:center"><span class="tg-no">English only — no Arabic UI</span></td>
+          <td style="text-align:center"><span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff">NC — not confirmed</span></td>
+          <td style="text-align:center"><span class="tg-ootb">Arabic confirmed</span></td>
+          <td style="text-align:center"><span class="tg-ootb">30+ languages incl. Arabic RTL</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Training Required</td>
+          <td>2–4 hrs (users) · 1–2 days (admin) · Microsoft resources available</td>
+          <td>Minimal — simplest UI, fastest onboarding in this comparison</td>
+          <td>Significant vendor-led training required. Self-serve limited.</td>
+          <td>Yes — complex setup; training documented but steep</td>
+          <td>~1 hr (end users) · Significant for admin and RBAC configuration</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Implementation Timeline</td>
+          <td style="text-align:center"><span class="tg-ootb">4–6 weeks &#10003; — meets target</span></td>
+          <td style="text-align:center">N/A — already deployed</td>
+          <td style="text-align:center"><span class="tg-no">3+ months &#10007; — incompatible</span></td>
+          <td style="text-align:center"><span class="tg-cfg">2–6 weeks (claimed — reviews show longer)</span></td>
+          <td style="text-align:center"><span class="tg-cfg">2–4 weeks (Cloud edition)</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Admin Self-Service (no vendor)</td>
+          <td>Yes — workflows, metadata, permissions all admin-configurable</td>
+          <td>Partial — roles and folders yes; deep config needs vendor</td>
+          <td>Limited — major configuration requires Newgen or certified partner</td>
+          <td>Claimed "100% configurable" — user reviews contradict this claim</td>
+          <td>Partial — daily admin OK; deeper customisation requires Java developer</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Meets 1-Month Go-Live</td>
+          <td style="text-align:center"><span class="tg-ootb">YES &#10003;</span></td>
+          <td style="text-align:center">N/A</td>
+          <td style="text-align:center"><span class="tg-no">NO &#10007;</span></td>
+          <td style="text-align:center"><span class="tg-cfg">Possible — if scope is locked early</span></td>
+          <td style="text-align:center"><span class="tg-cfg">Possible — Cloud edition only</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">User Rating (public reviews)</td>
+          <td style="text-align:center">Platform product — not rated as standalone DMS</td>
+          <td style="text-align:center">4.5 / 5 · Capterra + SoftwareSuggest</td>
+          <td style="text-align:center">4.0 / 5 · Gartner Peer Insights (83 reviews) · 8.6/10 PeerSpot</td>
+          <td style="text-align:center">4.9 / 5 · 17 reviews (small sample)</td>
+          <td style="text-align:center">4.6 / 5 · Capterra (17 reviews)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px">
+      <div style="background:#E0F2FE;border-radius:8px;padding:9px 11px;border-top:3px solid var(--sp)">
+        <div style="font-family:var(--fh);font-size:8.5px;font-weight:700;color:var(--sp);margin-bottom:3px">SHAREPOINT</div>
+        <div style="font-family:var(--fb);font-size:8.5px;color:var(--black);line-height:1.4">Best ecosystem fit for UAE. Arabic RTL + mobile both covered. 4–6 week go-live is achievable. Microsoft familiarity lowers training friction significantly.</div>
+      </div>
+      <div style="background:#F1F5F9;border-radius:8px;padding:9px 11px;border-top:3px solid #94A3B8">
+        <div style="font-family:var(--fh);font-size:8.5px;font-weight:700;color:#475569;margin-bottom:3px">DOCCEPT</div>
+        <div style="font-family:var(--fb);font-size:8.5px;color:var(--black);line-height:1.4">Easiest to use but no mobile app and no Arabic UI. These gaps alone justify the replacement decision.</div>
+      </div>
+      <div style="background:#FFF1F2;border-radius:8px;padding:9px 11px;border-top:3px solid var(--red)">
+        <div style="font-family:var(--fh);font-size:8.5px;font-weight:700;color:var(--red);margin-bottom:3px">OMNIDOCS</div>
+        <div style="font-family:var(--fb);font-size:8.5px;color:var(--black);line-height:1.4">Built for large enterprise only. 3+ month implementation is structurally incompatible with Binham's 1-month go-live requirement.</div>
+      </div>
+      <div style="background:#FFFBEB;border-radius:8px;padding:9px 11px;border-top:3px solid var(--warn)">
+        <div style="font-family:var(--fh);font-size:8.5px;font-weight:700;color:var(--warn);margin-bottom:3px">SUNSMART</div>
+        <div style="font-family:var(--fb);font-size:8.5px;color:var(--black);line-height:1.4">Arabic UI confirmed. Weak mobile. Marketing claims "48-hour deploy" — user reviews contradict this. No publicly verifiable named client references — limited market presence.</div>
+      </div>
+      <div style="background:#F0FDF4;border-radius:8px;padding:9px 11px;border-top:3px solid var(--grn)">
+        <div style="font-family:var(--fh);font-size:8.5px;font-weight:700;color:var(--grn);margin-bottom:3px">OPENKM</div>
+        <div style="font-family:var(--fb);font-size:8.5px;color:var(--black);line-height:1.4">Mature product, Arabic confirmed, MENA presence. Outdated UI. Community edition not enterprise-ready — Cloud edition required for Binham's needs.</div>
+      </div>
+    </div>
+  </div>
+  <div class="sn lt">A2 / 2</div>
+</section>
+
+
+</div><!-- end .deck -->
+
+<!-- NAV -->
+<div id="nav">
+  <button class="nbtn" id="btn-prev" onclick="go(-1)">&#8592;</button>
+  <button class="nbtn" id="btn-next" onclick="go(1)">&#8594;</button>
+</div>
+
+<script>
+// ===== PASSWORD GATE =====
+const PASS_HASH = 'e03f8a4819e67c92a08cdf778623a3b74373420621231011c3b2c6e8e1d45f6e';
+
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+async function tryEntry() {
+  const name = document.getElementById('ep-name').value.trim();
+  const pass = document.getElementById('ep-pass').value;
+  const errEl = document.getElementById('ep-error');
+  if (!name) { errEl.textContent = 'Please enter your name.'; return; }
+  if (!pass)  { errEl.textContent = 'Please enter the access password.'; return; }
+  const h = await sha256(pass);
+  if (h !== PASS_HASH) {
+    errEl.textContent = 'Incorrect password. Please try again.';
+    document.getElementById('ep-pass').value = '';
+    document.getElementById('ep-pass').focus();
+    return;
+  }
+  sessionStorage.setItem('binham_auth', '1');
+  sessionStorage.setItem('binham_viewer', name);
+  // Identify viewer in Clarity by name — appears in session list and filters
+  if (typeof clarity !== 'undefined') {
+    const userId = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    clarity('identify', userId, null, null, name);
+    clarity('set', 'viewer', name);
+  }
+  document.getElementById('entry-overlay').style.display = 'none';
+  initDeck();
+}
+
+document.getElementById('ep-name').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('ep-pass').focus();
+});
+document.getElementById('ep-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') tryEntry();
+});
+
+// ===== PORTRAIT DETECTION =====
+function checkOrientation() {
+  const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const portrait = window.innerWidth < window.innerHeight;
+  document.getElementById('rotate-overlay').style.display = (touch && portrait) ? 'flex' : 'none';
+}
+window.addEventListener('resize', checkOrientation);
+window.addEventListener('orientationchange', checkOrientation);
+checkOrientation();
+
+// ===== DECK NAVIGATION =====
+const slides = document.querySelectorAll('.slide');
+const N = slides.length;
+let cur = 0;
+
+function scale() {
+  const deck = document.getElementById('deck');
+  const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  deck.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+window.addEventListener('resize', scale);
+
+// Extract readable slide label from the slide's title element
+function slideLabel(slideEl) {
+  const t = slideEl.querySelector('.stitle');
+  if (t) return t.innerText.replace(/\s+/g, ' ').trim().slice(0, 60);
+  return slideEl.id || ('slide-' + (Array.from(slides).indexOf(slideEl) + 1));
+}
+
+function goTo(n) {
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('exit');
+  setTimeout(() => slides[cur].classList.remove('exit'), 400);
+  cur = Math.max(0, Math.min(n, N - 1));
+  slides[cur].classList.add('active');
+  document.getElementById('btn-prev').style.opacity = cur === 0 ? '0.3' : '1';
+  document.getElementById('btn-next').style.opacity = cur === N - 1 ? '0.3' : '1';
+
+  // Update URL hash — Clarity treats each unique URL as a virtual page
+  const slideId = slides[cur].id || ('slide-' + (cur + 1));
+  history.replaceState(null, '', '#' + slideId);
+
+  // Fire Clarity custom event with the slide title — visible in session recordings & filters
+  if (typeof clarity !== 'undefined') {
+    clarity('event', slideLabel(slides[cur]));
+  }
+}
+function go(d) { goTo(cur + d); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); go(1); }
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')  { e.preventDefault(); go(-1); }
+  if (e.key === 'Home') goTo(0);
+  if (e.key === 'End')  goTo(N - 1);
+});
+
+// Touch swipe
+let touchStartX = 0, touchStartY = 0;
+document.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+});
+
+function initDeck() {
+  scale();
+  // Deep-link: if URL has a hash, jump to that slide on load
+  const hash = window.location.hash.slice(1);
+  const target = hash ? Array.from(slides).findIndex(s => s.id === hash) : -1;
+  goTo(target >= 0 ? target : 0);
+  // Re-identify viewer in Clarity if returning via session
+  const viewer = sessionStorage.getItem('binham_viewer');
+  if (viewer && typeof clarity !== 'undefined') {
+    const userId = viewer.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    clarity('identify', userId, null, null, viewer);
+    clarity('set', 'viewer', viewer);
+  }
+}
+
+// Auto-init if session already authenticated
+if (sessionStorage.getItem('binham_auth') === '1') {
+  document.getElementById('entry-overlay').style.display = 'none';
+  initDeck();
+}
+</script>
+</body>
+</html>
