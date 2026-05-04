@@ -170,6 +170,13 @@ tr:nth-child(even) td{background:rgba(251,238,219,.35)}
   #nav{bottom:10px}
   .nbtn{width:46px;height:46px;font-size:20px}
 }
+
+/* ===== A1 SCROLLABLE TABLE ===== */
+.a1-scroll{overflow-y:auto;max-height:558px}
+.a1-scroll::-webkit-scrollbar{width:4px}
+.a1-scroll::-webkit-scrollbar-track{background:transparent}
+.a1-scroll::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:2px}
+.a1-scroll::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.35)}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1192,6 +1199,7 @@ tr:nth-child(even) td{background:rgba(251,238,219,.35)}
       <span class="tg-no" style="margin-left:5px">NO</span><span style="font-size:8px;color:var(--gray)">Not available</span>
       <span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700;background:#9CA3AF;color:#fff;margin-left:5px">NC</span><span style="font-size:8px;color:var(--gray)">Not confirmed publicly</span>
     </div>
+    <div class="a1-scroll">
     <table style="font-size:9px">
       <thead>
         <tr>
@@ -1233,6 +1241,7 @@ tr:nth-child(even) td{background:rgba(251,238,219,.35)}
       **Power Automate Premium required for ERP/premium connectors (+$15/user/month) &nbsp;|&nbsp;
       ***Power BI Pro required for advanced dashboards (+$10/user/month) &nbsp;|&nbsp;
       NC = Not confirmed in any public vendor or third-party source as of May 2026
+    </div>
     </div>
   </div>
   <div class="sn lt">A1 / 1</div>
